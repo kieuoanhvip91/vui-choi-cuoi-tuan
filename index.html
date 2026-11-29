@@ -45,7 +45,8 @@ h2.ttl{font-size:22px;font-weight:700;letter-spacing:-.3px;margin:4px 0 12px}
 .meta{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--m)}
 .meta div{display:flex;gap:7px;align-items:flex-start}.meta .i{margin-top:1px;color:#98a2b3}.meta b{color:var(--t);font-weight:600}
 .sum{font-size:14px;line-height:1.5;color:#344054;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.src{font-size:12px;color:var(--m);display:flex;gap:6px;align-items:flex-start}.src span{min-width:0;word-break:break-word}
+.src{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.src .lb{font-size:12px;color:var(--m);margin-right:2px}
+.sl{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border-radius:15px;background:var(--g2);color:var(--g);font-size:12.5px;font-weight:600}
 details{border-top:1px solid var(--line);font-size:13.5px}
 details summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px 0 0;font-weight:600;color:#344054;cursor:pointer}
 details summary::-webkit-details-marker{display:none}
@@ -200,7 +201,9 @@ function card(i,mode){
  const ph=`<svg class="i ph" style="color:${c[1]}"><use href="#${c[2]}"/></svg>`;
  const img=i.image_url?`<img loading="lazy" src="${esc(i.image_url)}" alt="" onerror="this.remove()">`:'';
  const vids=(i.video_reviews||[]).map(v=>`<li><a href="${esc(v.url)}" target="_blank" rel="noopener">${I('play','s')}<span>${esc(v.title)}</span></a></li>`).join('');
- const src=(i.sources||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`).join(' · ');
+ const SN={'facebook.com':'Facebook','fb.com':'Facebook','instagram.com':'Instagram','youtube.com':'YouTube','youtu.be':'YouTube','tiktok.com':'TikTok'},cnt={};
+ const srcs=(i.sources||[]).map(u=>{const h=host(u),n=SN[h]||'Website';cnt[n]=(cnt[n]||0)+1;return [u,n,cnt[n]]});
+ const src=srcs.map(([u,n,k])=>`<a class="sl" href="${esc(u)}" target="_blank" rel="noopener">${I(n==='Website'?'globe':n==='YouTube'?'play':'link','s')}${n}${cnt[n]>1?' '+k:''}</a>`).join('');
  const hl=(i.highlights_for_kid||[]).map(x=>`<li>${esc(x)}</li>`).join('');
  const it=(i.sample_itinerary||[]).map(x=>`<li>${esc(x)}</li>`).join('');
  const time=i.duration||(i.days?i.days+' ngày':'')||'';
@@ -216,7 +219,7 @@ function card(i,mode){
   <div>${I('wallet','s')}<span><b>${esc(money(i.budget_family_vnd))}</b> · 2 lớn + 1 bé</span></div>
  </div>
  <div class="sum">${esc(i.summary_vi)}</div>
- <div class="src">${I('link','s')}<span>Nguồn: ${src||'—'}</span></div>
+ ${src?`<div class="src"><span class="lb">Nguồn</span>${src}</div>`:''}
  <details><summary>${I('ilist','s')}Chi tiết<svg class="i s chev"><use href="#down"/></svg></summary><div class="dl">
   ${i.fit_for_kid&&typeof i.fit_for_kid==='string'?R('kid',esc(i.fit_for_kid)):''}
   ${hl?`<h4>Bé thích</h4><ul>${hl}</ul>`:''}${it?`<h4>Lịch trình mẫu</h4><ul>${it}</ul>`:''}
