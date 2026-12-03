@@ -294,11 +294,13 @@ function renderTrips(){
 function mv(ti,k,dir){const sl=trips[ti].slots,i=sl.findIndex(s=>s.k===k),j=i+dir;if(j<0||j>=sl.length)return;[sl[i],sl[j]]=[sl[j],sl[i]];const a=sl[i].time;sl[i].time=sl[j].time;sl[j].time=a;SS('trips',trips);renderTrips()}
 function addAlt(ti,d,id){trips[ti].slots.push({k:Date.now()+'',id,day:d,time:''});SS('trips',trips);renderTrips()}
 function doneTrip(ti){const r=prompt('Bé thích chuyến này mấy sao (1–5)?','5');if(r===null)return;const f=prompt('Ghi chú (bé thích gì / lần sau lưu ý gì)?','')||'';Object.assign(trips[ti],{done:1,rate:Math.min(5,Math.max(1,+r||5)),feedback:f});SS('trips',trips);renderTrips()}
-document.getElementById('tadd').onclick=()=>{const n=document.getElementById('tn').value||'Cuối tuần';trips.push({name:n,date:document.getElementById('td').value,days:+document.getElementById('tdays').value,slots:[],note:''});SS('trips',trips);renderTrips()};
-function pick(id){if(!trips.length){alert('Chị tạo 1 lịch trình ở tab “Lịch & nhắc” trước nhé.');return}
+document.getElementById('tadd').onclick=()=>{const n=document.getElementById('tn').value||'Cuối tuần';trips.push({name:n,date:document.getElementById('td').value,days:+document.getElementById('tdays').value,slots:pend?[{k:Date.now()+'',id:pend,day:0,time:''}]:[],note:''});pend=null;SS('trips',trips);renderTrips()};
+const goTab=t=>document.querySelector('nav.tabs button[data-t="'+t+'"]').click();
+let pend=null;
+function pick(id){if(!trips.length){pend=id;goTab('lich');const n=document.getElementById('tn');n.placeholder='Đặt tên, chọn ngày rồi bấm Tạo – hoạt động tự vào lịch';n.focus();return}
  let ti=0;if(trips.length>1){const a=prompt('Thêm vào lịch trình số mấy?\n'+trips.map((t,i)=>(i+1)+'. '+t.name).join('\n'),'1');if(!a)return;ti=(+a-1)||0}
  const t=trips[ti];let d=0;if(t.days>1){const a=prompt('Ngày thứ mấy (1–'+t.days+')?','1');if(!a)return;d=Math.min(t.days,Math.max(1,+a))-1}
- t.slots.push({k:Date.now()+'',id,day:d,time:''});SS('trips',trips);renderTrips();alert('Đã thêm vào “'+t.name+'”')}
+ t.slots.push({k:Date.now()+'',id,day:d,time:''});SS('trips',trips);renderTrips();goTab('lich')}
 function addF(ti,d){const el=document.getElementById('f_'+ti+'_'+d);if(!el.value)return;trips[ti].slots.push({k:Date.now()+'',text:el.value,day:d,time:''});SS('trips',trips);renderTrips()}
 function setT(ti,k,v){trips[ti].slots.find(s=>s.k===k).time=v;SS('trips',trips);renderTrips()}
 function rmS(ti,k){trips[ti].slots=trips[ti].slots.filter(s=>s.k!==k);SS('trips',trips);renderTrips()}
