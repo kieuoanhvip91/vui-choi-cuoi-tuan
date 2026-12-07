@@ -154,7 +154,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100
 <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4c3-2 6 0 8 1s5 2 8 0v10c-3 2-6 1-8 0s-5-3-8-1"/></symbol>
 </defs></svg>
 <header><div class="hd"><div class="logo"><svg class="i l"><use href="#car"/></svg></div><div><h1>Vui chơi cuối tuần</h1><p>2 người lớn + bé 5–7 tuổi · Hà Nội &amp; đi xa 1–3 ngày</p></div></div></header>
-<nav class="tabs"><button data-t="kham" class="on"><svg class="i"><use href="#compass"/></svg>Khám phá</button><button data-t="duyet"><svg class="i"><use href="#clip"/></svg>Chờ duyệt<span id="pc"></span></button><button data-t="lich"><svg class="i"><use href="#cal"/></svg>Lịch &amp; nhắc</button><button data-t="nguon"><svg class="i"><use href="#bulb"/></svg>Ý tưởng</button></nav>
+<nav class="tabs"><button data-t="kham" class="on"><svg class="i"><use href="#compass"/></svg>Khám phá</button><button data-t="duyet"><svg class="i"><use href="#clip"/></svg>Chờ duyệt<span id="pc"></span></button><button data-t="lich"><svg class="i"><use href="#cal"/></svg>Lịch &amp; nhắc</button><button data-t="khoa"><svg class="i"><use href="#book"/></svg>Khoá học</button><button data-t="nguon"><svg class="i"><use href="#bulb"/></svg>Ý tưởng</button></nav>
 <main>
 <section id="kham">
  <div class="searchw"><svg class="i"><use href="#search"/></svg><input class="search" id="q" type="search" placeholder="Tìm tên, khu vực, hoạt động…"></div>
@@ -182,6 +182,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100
   <p class="small">Nút <b>Google</b> mở thẳng Google Calendar (nhanh nhất trên điện thoại). Thông báo trình duyệt chỉ hiện khi trang đang mở. Để nhắc chắc chắn, tải file .ics rồi mở trên điện thoại để thêm vào Lịch (báo trước 1 ngày &amp; 2 giờ).</p>
  </div>
 </section>
+<section id="khoa" class="hide"><h2 class="ttl">Khoá học tại nhà</h2><div class="chips" id="ktop"></div><div id="kintro"></div><div class="grid" id="klist"></div></section>
 <section id="nguon" class="hide"><h2 class="ttl">Nguồn &amp; ý tưởng</h2><div id="srcbox"></div></section>
 </main>
 <script>
@@ -320,6 +321,47 @@ document.getElementById('rics').onclick=()=>{const z=d=>d.replace(/[-:]/g,'').re
  const b=new Blob([`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//VuiChoi//VI\r\n${ev}\r\nEND:VCALENDAR`],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='vui-choi-nhac-nho.ics';a.click()};
 document.getElementById('rnot').onclick=()=>window.Notification?Notification.requestPermission():alert('Trình duyệt này không hỗ trợ thông báo.');
 setInterval(()=>{const now=Date.now();rem.forEach(r=>{if(!r.done&&new Date(r.at).getTime()<=now&&now-new Date(r.at).getTime()<36e5){r.done=1;SS('rem',rem);if(window.Notification&&Notification.permission==='granted')new Notification('Vui chơi cuối tuần',{body:r.text});else alert('Nhắc: '+r.text)}})},30000);
+// ---- Khoá học
+const COURSES=[
+ {"topic":"Học vẽ","name":"Deep Space Sparkle","by":"Patty Palmer – giáo viên mỹ thuật tiểu học (Mỹ)","platform":"YouTube + website","lang":"Tiếng Anh","age":"Mẫu giáo – tiểu học","stats":"32,6 nghìn người theo dõi · 146 video","rank":1,
+  "summary":"Bài mỹ thuật soạn theo lớp, nhiều bài riêng cho mẫu giáo và lớp 1. Thế mạnh là kỹ thuật vẽ sáp dầu rồi quét màu nước lên trên. Website có hướng dẫn bằng chữ kèm file tải miễn phí.",
+  "learn":["Vẽ hình đơn giản (hoa, con vật) bằng nét sáp dầu","Cầm cọ, quét màu nước lên trên lớp sáp","Nhận biết màu, phối màu nóng/lạnh","Hoàn thành 1 bức tranh trọn vẹn mỗi buổi, bé có cảm giác thành công"],
+  "tip":"Kênh hợp nhất để bắt đầu. Mỗi tuần 1 bài theo bước.",
+  "links":[["Kênh YouTube","https://www.youtube.com/@DeepSpaceSparkle"],["Bài mẫu: vẽ hoa sáp dầu + màu nước","https://www.deepspacesparkle.com/how-to-create-easy-watercolor-resist-flowers/"]]},
+ {"topic":"Học vẽ","name":"Watercolor4KIDS","by":"Emily Olson – mẹ dạy con vẽ","platform":"YouTube","lang":"Tiếng Anh","age":"Trẻ nhỏ, cần người lớn ngồi cùng","stats":"21,1 nghìn người theo dõi · 66 video","rank":2,
+  "summary":"Kênh chỉ dạy màu nước cho trẻ, có playlist toàn bộ video và file danh sách dụng cụ. Video dài khoảng 13–17 phút.",
+  "learn":["Kỹ thuật màu nước cơ bản: làm ướt giấy, loang màu, chờ lớp màu khô","Pha màu, thấy màu hoà vào nhau","Tập trung theo 1 video dài khoảng 15 phút"],
+  "tip":"Bố mẹ ngồi cùng bé, dừng video từng bước.",
+  "links":[["Playlist toàn bộ video","https://www.youtube.com/playlist?list=PLr1Du0Z-hevHLKlJ-146twyUxYQjGy0QP"]]},
+ {"topic":"Học vẽ","name":"Art for Kids Hub","by":"Gia đình Rob (Mỹ)","platform":"YouTube","lang":"Tiếng Anh","age":"Trẻ em mọi lứa","stats":"10,7 triệu người theo dõi · 3.425 video","rank":3,
+  "summary":"Kênh dạy vẽ cho trẻ lớn nhất. Chủ yếu vẽ bút dạ theo từng bước rồi tô màu. Có playlist Painting For Kids gồm 13 video.",
+  "learn":["Ghép hình cơ bản (tròn, vuông, tam giác) thành con vật, đồ vật","Nghe và làm theo hướng dẫn từng bước","Tô màu gọn trong nét"],
+  "tip":"Chỉ dùng xen kẽ, vì kênh thiên về vẽ theo mẫu.",
+  "links":[["Playlist Painting For Kids","https://www.youtube.com/playlist?list=PLnoO3k54vcBQX38wm5HvnpEjGQlQbPWdq"],["Kênh YouTube","https://www.youtube.com/@ArtforKidsHub"]]},
+ {"topic":"Học vẽ","name":"文画絵画教室 (lớp vẽ Nhật)","by":"Lớp vẽ trẻ em ở Nhật","platform":"YouTube","lang":"Tiếng Nhật – bé xem hình làm theo","age":"Có bài ghi từ 4 tuổi, từ 5 tuổi","stats":"Playlist 320 video màu nước","rank":4,
+  "summary":"Playlist màu nước cho trẻ, nhiều bài không cần vẽ phác trước bằng bút chì.",
+  "learn":["Vẽ trực tiếp bằng cọ, không cần phác chì","Mảng màu lớn, tự do, ít sợ sai"],
+  "tip":"Dùng cho buổi tự do pha màu.",
+  "links":[["Playlist màu nước cho trẻ","https://www.youtube.com/playlist?list=PLmFcSx2mj8mUBwm39cu9DQ8O0M8jh6hpK"]]},
+ {"topic":"Học vẽ","name":"Mr. Otter Art Studio","by":"Mr. Otter (Mỹ)","platform":"YouTube","lang":"Tiếng Anh","age":"Khoảng từ 8 tuổi","stats":"326 nghìn người theo dõi · 480 video","rank":5,
+  "summary":"Bài vẽ chi tiết hơn, hợp với bé lớn. Để dành cho giai đoạn sau.",
+  "learn":["Vẽ có bố cục, chi tiết hơn","Phối nhiều chất liệu"],
+  "tip":"Để dành khi bé khoảng 8 tuổi.",
+  "links":[["Kênh YouTube","https://www.youtube.com/@MrOtterArtStudio"]]}
+]
+;
+const KINTRO={'Học vẽ':'Bé 5 tuổi nên bắt đầu bằng <b>sáp dầu + màu nước</b>: vẽ hình bằng sáp dầu rồi quét màu nước lên trên. Mỗi tuần 2 buổi: 1 buổi làm theo bài, 1 buổi tự do pha màu. Dụng cụ: sáp dầu, màu nước dạng nén, giấy màu nước dày, 1 cọ to.'};
+let ktop=COURSES[0]?.topic;
+function renderK(){const tops=[...new Set(COURSES.map(c=>c.topic))];
+ document.getElementById('ktop').innerHTML=tops.map(t=>`<button class="chip ${t===ktop?'on':''}" onclick="ktop='${esc(t)}';renderK()">${esc(t)}</button>`).join('');
+ document.getElementById('kintro').innerHTML=KINTRO[ktop]?`<div class="note inf" style="margin:0 0 12px">${I('bulb','s')}<span>${KINTRO[ktop]}</span></div>`:'';
+ document.getElementById('klist').innerHTML=COURSES.filter(c=>c.topic===ktop).sort((a,b)=>a.rank-b.rank).map(c=>`<article class="card"><div class="b"><div class="dl">
+ <h3>${c.rank}. ${esc(c.name)}</h3><p class="small">${esc(c.by)} · ${esc(c.platform)} · ${esc(c.lang)}</p>
+ ${R('kid',esc(c.age))}${R('star',esc(c.stats))}<p>${esc(c.summary)}</p>
+ <p><b>Bé học được gì</b></p><ul>${c.learn.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ ${R('bulb','<i>'+esc(c.tip)+'</i>')}
+ <ul class="vl">${c.links.map(([t,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${I('play','s')}<span>${esc(t)}</span></a></li>`).join('')}</ul></div></div></article>`).join('')}
+renderK();
 // ---- Nguồn
 const LI=(ic,h)=>`<li><span class="ico">${I(ic)}</span><div>${h}</div></li>`;
 document.getElementById('srcbox').innerHTML=`<div class="box"><div class="bh"><span class="ico">${I('flag')}</span><h3>Nguồn em theo dõi</h3></div><ul class="list">
