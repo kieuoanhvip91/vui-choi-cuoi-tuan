@@ -446,4 +446,7 @@ ${LI('book','Giờ kể chuyện tiếng Anh ở thư viện, hiệu sách, trun
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));moreBtns();scrollTo(0,0)});
 document.getElementById('q').oninput=render;
 applyVids();render();loadWx();
-</script></body></html>
+</script><script>/* Tự cập nhật: iPhone giữ bản cũ ~10 phút; so số build với bản trên mạng, khác thì tải bản mới */
+const BUILD='1796618246';document.addEventListener('visibilitychange',chk);chk();
+function chk(){if(document.hidden)return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{})}</script>
+</body></html>
