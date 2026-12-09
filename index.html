@@ -156,6 +156,8 @@ nav.tabs button.on,nav.tabs button.on .i{color:var(--p)}nav.tabs button.on::befo
 #klist .card,#klist .card:first-child{border-top-color:var(--sage)}#klist .card:first-child{border-top-color:var(--p)}
 .favb.on{color:var(--tc)}.chip.c-fav.on{background:var(--tc);border-color:var(--tc);color:#fff}
 @media(min-width:900px){nav.tabs button.on{background:var(--p);color:#fff}nav.tabs button.on .i{color:#fff}.hero{padding-bottom:110px}.hero .ring{width:200px;height:130px;right:40px;top:28px}.hero h2{padding-right:0}}
+.nimg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}.nimg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;background:var(--line)}
+.hide{display:none!important}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z"/></symbol>
@@ -208,10 +210,11 @@ nav.tabs button.on,nav.tabs button.on .i{color:var(--p)}nav.tabs button.on::befo
 <symbol id="cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2l2.7 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 1.9-1.6L22 7H5.1"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
 <symbol id="note" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></symbol>
 <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4c3-2 6 0 8 1s5 2 8 0v10c-3 2-6 1-8 0s-5-3-8-1"/></symbol>
 </defs></svg>
 <header><div class="hd"><div class="logo"><svg class="i l"><use href="#car"/></svg></div><div><h1>Vui chơi <em>cuối tuần</em><i>.</i></h1><p>2 người lớn + bé 5–7 tuổi · Hà Nội &amp; đi xa 1–3 ngày</p></div></div></header>
-<nav class="tabs"><button data-t="kham" class="on"><svg class="i"><use href="#compass"/></svg>Khám phá</button><button data-t="duyet"><svg class="i"><use href="#clip"/></svg>Chờ duyệt<span id="pc"></span></button><button data-t="lich"><svg class="i"><use href="#cal"/></svg>Lịch &amp; nhắc</button><button data-t="khoa"><svg class="i"><use href="#book"/></svg>Khoá học</button><button data-t="nguon"><svg class="i"><use href="#bulb"/></svg>Ý tưởng</button></nav>
+<nav class="tabs"><button data-t="kham" class="on"><svg class="i"><use href="#compass"/></svg>Khám phá</button><button data-t="duyet"><svg class="i"><use href="#clip"/></svg>Chờ duyệt<span id="pc"></span></button><button data-t="lich"><svg class="i"><use href="#cal"/></svg>Lịch &amp; nhắc</button><button data-t="nhk"><svg class="i"><use href="#cam"/></svg>Nhật ký</button><button data-t="khoa"><svg class="i"><use href="#book"/></svg>Khoá học</button><button data-t="nguon"><svg class="i"><use href="#bulb"/></svg>Ý tưởng</button></nav>
 <main>
 <section id="kham">
  <div class="hero"><div class="ring"></div><span class="eyebrow">Mẹ con mình · Hà Nội</span>
@@ -244,6 +247,18 @@ nav.tabs button.on,nav.tabs button.on .i{color:var(--p)}nav.tabs button.on::befo
   <div class="form" style="margin-top:10px"><button class="btn f" id="rics"><svg class="i"><use href="#dl"/></svg>Tải file lịch (.ics)</button><button class="btn f" id="rnot"><svg class="i"><use href="#bell"/></svg>Bật thông báo trình duyệt</button></div>
   <p class="small">Nút <b>Google</b> mở thẳng Google Calendar (nhanh nhất trên điện thoại). Thông báo trình duyệt chỉ hiện khi trang đang mở. Để nhắc chắc chắn, tải file .ics rồi mở trên điện thoại để thêm vào Lịch (báo trước 1 ngày &amp; 2 giờ).</p>
  </div>
+</section>
+<section id="nhk" class="hide"><span class="eyebrow">Kỷ niệm</span><h2 class="ttl">Nhật ký vui chơi</h2>
+ <div class="box" id="nlogin"><div class="bh"><span class="ico"><svg class="i"><use href="#shield"/></svg></span><h3>Đăng nhập để lưu nhật ký</h3></div>
+  <p class="small">Dùng cùng email &amp; mật khẩu với Tí hon Studio. Ảnh và bài viết lưu riêng tư, mở trên máy nào cũng thấy.</p>
+  <div class="form"><input class="f" id="nem" type="email" value="kieuoanh0912@gmail.com" autocomplete="email"><input class="f" id="npw" type="password" placeholder="Mật khẩu" autocomplete="current-password" onkeydown="event.key==='Enter'&&nLogin()"><button class="btn p f" onclick="nLogin()">Đăng nhập</button></div><p class="small" id="nmsg"></p></div>
+ <div id="napp" class="hide"><div class="box"><div class="bh"><span class="ico"><svg class="i"><use href="#note"/></svg></span><h3>Viết nhật ký mới</h3></div>
+  <div class="form"><input class="f" id="nti" placeholder="Tiêu đề (vd: Farm Đồng Quê, ngày 6/12)"><input type="date" id="nd"></div>
+  <textarea id="nno" placeholder="Hôm nay đi đâu, bé thích gì, câu nói đáng nhớ…" style="width:100%;min-height:120px;margin-top:10px"></textarea>
+  <label class="btn" style="margin-top:10px"><svg class="i"><use href="#cam"/></svg>Chọn ảnh<input type="file" id="nph" accept="image/*" multiple hidden onchange="nPrev()"></label> <span class="small" id="npc"></span>
+  <div class="nimg" id="nprev"></div>
+  <div class="form" style="margin-top:10px"><button class="btn p f" id="nsave" onclick="nSave()"><svg class="i"><use href="#check"/></svg>Lưu nhật ký</button></div></div>
+  <div id="nlist"></div></div>
 </section>
 <section id="khoa" class="hide"><span class="eyebrow">Học tại nhà</span><h2 class="ttl">Khoá học tại nhà</h2><div class="chips" id="ktop"></div><div id="kintro"></div><div class="grid" id="klist"></div></section>
 <section id="nguon" class="hide"><span class="eyebrow">Cảm hứng</span><h2 class="ttl">Nguồn &amp; ý tưởng</h2><div id="srcbox"></div></section>
@@ -448,7 +463,35 @@ ${LI('book','Giờ kể chuyện tiếng Anh ở thư viện, hiệu sách, trun
 document.querySelectorAll('nav.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('main>section').forEach(s=>s.classList.toggle('hide',s.id!==b.dataset.t));moreBtns();scrollTo(0,0)});
 document.getElementById('q').oninput=render;
 applyVids();render();loadWx();
+</script><script type="module">
+// ---- Nhật ký vui chơi: Supabase chung các app Tí hon; khoá publishable công khai, dữ liệu bảo vệ bằng RLS is_owner()
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const sb=createClient('https://adfbdlrdjnuppooizigv.supabase.co','sb_publishable_MuRXH0X6Ml3jUgzl2XGg9w_lQKFbY6K');
+const $=id=>document.getElementById(id),B='vc-photos';
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('nd').value=today();
+const fail=e=>{if(e){alert('Lỗi: '+e.message);throw e}};
+// ảnh thu nhỏ cạnh dài 1600px JPEG cho nhẹ
+const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const k=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(i.src);c.toBlob(ok,'image/jpeg',.85)};i.onerror=no;i.src=URL.createObjectURL(f)});
+window.nLogin=async()=>{const {error}=await sb.auth.signInWithPassword({email:$('nem').value.trim().toLowerCase(),password:$('npw').value});if(error)$('nmsg').textContent='Sai email hoặc mật khẩu (dùng mật khẩu Tí hon Studio).'};
+window.nPrev=()=>{const fs=[...$('nph').files];$('npc').textContent=fs.length?fs.length+' ảnh':'';$('nprev').innerHTML=fs.map(f=>`<img src="${URL.createObjectURL(f)}">`).join('')};
+window.nSave=async()=>{const fs=[...$('nph').files],note=$('nno').value.trim(),title=$('nti').value.trim();if(!note&&!title&&!fs.length)return alert('Viết vài dòng hoặc chọn ảnh trước nhé');
+ const b=$('nsave');b.disabled=true;b.textContent='Đang lưu…';
+ try{const photos=[];for(const f of fs){const path=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';fail((await sb.storage.from(B).upload(path,await shrink(f),{contentType:'image/jpeg'})).error);photos.push(path)}
+  fail((await sb.from('vc_diary').insert({d:$('nd').value||today(),title:title||null,note:note||null,photos})).error);
+  $('nti').value=$('nno').value='';$('nph').value='';nPrev();await nLoad()}finally{b.disabled=false;b.textContent='Lưu nhật ký'}};
+window.nDel=async(id,ps)=>{if(!confirm('Xoá bài nhật ký này (kèm ảnh)?'))return;if(ps.length)await sb.storage.from(B).remove(ps);fail((await sb.from('vc_diary').delete().eq('id',id)).error);nLoad()};
+window.nEdit=async id=>{const el=$('nn'+id),t=prompt('Sửa ghi chú:',el.dataset.v);if(t===null)return;fail((await sb.from('vc_diary').update({note:t}).eq('id',id)).error);nLoad()};
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function nLoad(){const {data,error}=await sb.from('vc_diary').select('*').order('d',{ascending:false}).order('id',{ascending:false});fail(error);
+ const all=data.flatMap(r=>r.photos),url={};
+ if(all.length){const s=await sb.storage.from(B).createSignedUrls(all,3600);fail(s.error);s.data.forEach(x=>url[x.path]=x.signedUrl)}
+ $('nlist').innerHTML=data.map(r=>`<div class="box"><div class="bh"><span class="ico"><svg class="i"><use href="#heart"/></svg></span><h3>${e(r.title||'Nhật ký')}<span class="small" style="display:block;font-weight:500">${r.d.split('-').reverse().join('/')}</span></h3><button class="btn sm ic r" aria-label="Xoá" onclick='nDel(${r.id},${e(JSON.stringify(r.photos))})'><svg class="i s"><use href="#trash"/></svg></button></div>
+  ${r.note?`<p id="nn${r.id}" data-v="${e(r.note)}" style="white-space:pre-wrap;margin:6px 0">${e(r.note)}</p>`:`<span id="nn${r.id}" data-v=""></span>`}
+  ${r.photos.length?`<div class="nimg">${r.photos.map(p=>`<img loading="lazy" src="${e(url[p]||'')}" onclick="open(this.src)">`).join('')}</div>`:''}
+  <div class="row" style="margin-top:8px"><button class="btn sm" onclick="nEdit(${r.id})"><svg class="i s"><use href="#note"/></svg>Sửa ghi chú</button></div></div>`).join('')||'<p class="empty">Chưa có nhật ký. Viết bài đầu tiên ở trên nhé.</p>'}
+sb.auth.onAuthStateChange((_e,s)=>{$('nlogin').classList.toggle('hide',!!s);$('napp').classList.toggle('hide',!s);if(s)setTimeout(nLoad,0)});
 </script><script>/* Tự cập nhật: iPhone giữ bản cũ ~10 phút; so số build với bản trên mạng, khác thì tải bản mới */
-const BUILD='1796618602';document.addEventListener('visibilitychange',chk);chk();
+const BUILD='1796784180';document.addEventListener('visibilitychange',chk);chk();
 function chk(){if(document.hidden)return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{})}</script>
 </body></html>
