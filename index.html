@@ -156,6 +156,17 @@ nav.tabs button.on,nav.tabs button.on .i{color:var(--p)}nav.tabs button.on::befo
 #klist .card,#klist .card:first-child{border-top-color:var(--sage)}#klist .card:first-child{border-top-color:var(--p)}
 .favb.on{color:var(--tc)}.chip.c-fav.on{background:var(--tc);border-color:var(--tc);color:#fff}
 @media(min-width:900px){nav.tabs button.on{background:var(--p);color:#fff}nav.tabs button.on .i{color:#fff}.hero{padding-bottom:110px}.hero .ring{width:200px;height:130px;right:40px;top:28px}.hero h2{padding-right:0}}
+/* trang phụ: icon ngộ nghĩnh + điểm nhấn cam */
+section:not(#kham)>.eyebrow{color:var(--tc);background:#fbe9df;padding:4px 10px;border-radius:999px}
+section:not(#kham)>h2.ttl{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:16px;background:linear-gradient(90deg,var(--tc) 0 44px,transparent 0) bottom left/100% 3px no-repeat}
+section:not(#kham)>h2.ttl::before{flex:none;width:48px;height:48px;display:grid;place-items:center;font-size:28px;border-radius:16px;background:var(--champ);box-shadow:inset 0 0 0 2px #fff,0 4px 12px rgba(214,95,50,.18);transform:rotate(-6deg)}
+#duyet>h2.ttl::before{content:"🕵️"}#lich>h2.ttl::before{content:"🗓️"}#nhk>h2.ttl::before{content:"📸"}#khoa>h2.ttl::before{content:"🎨"}#nguon>h2.ttl::before{content:"💡"}
+section:not(#kham) .box{border-top:4px solid var(--sage)}section:not(#kham) .box:nth-of-type(odd){border-top-color:var(--tc)}
+section:not(#kham) .box:nth-of-type(odd) .bh .ico{background:#fbe9df;color:var(--tc)}
+section:not(#kham) .btn.p{background:var(--tc);box-shadow:0 6px 16px rgba(214,95,50,.25)}
+section:not(#kham) .chip.on{background:var(--tc);border-color:var(--tc)}
+#plist .card,#nlist>*{border-left:4px solid var(--tc)}
+#nlist>*:nth-child(even){border-left-color:var(--sage)}
 .nimg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin-top:10px}.nimg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in;background:var(--line)}
 .hide{display:none!important}
 </style></head><body>
@@ -492,6 +503,6 @@ async function nLoad(){const {data,error}=await sb.from('vc_diary').select('*').
   <div class="row" style="margin-top:8px"><button class="btn sm" onclick="nEdit(${r.id})"><svg class="i s"><use href="#note"/></svg>Sửa ghi chú</button></div></div>`).join('')||'<p class="empty">Chưa có nhật ký. Viết bài đầu tiên ở trên nhé.</p>'}
 sb.auth.onAuthStateChange((_e,s)=>{$('nlogin').classList.toggle('hide',!!s);$('napp').classList.toggle('hide',!s);if(s)setTimeout(nLoad,0)});
 </script><script>/* Tự cập nhật: iPhone giữ bản cũ ~10 phút; so số build với bản trên mạng, khác thì tải bản mới */
-const BUILD='1796784180';document.addEventListener('visibilitychange',chk);chk();
+const BUILD='1796786804';document.addEventListener('visibilitychange',chk);chk();
 function chk(){if(document.hidden)return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/BUILD='(\d+)'/);if(m&&m[1]!==BUILD)location.replace(location.pathname+'?v='+m[1])}).catch(()=>{})}</script>
 </body></html>
